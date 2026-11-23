@@ -3,23 +3,12 @@ import { X, User, Mail, Lock, Phone, MapPin, AlertCircle, Loader2, Sparkles, Che
 import { useAuth } from '../hooks/useAuth';
 import type { BarrioBahia } from '../types/mascota';
 import { authModalStyles } from '../stylePg/authModal';
+import { BARRIOS_BAHIA } from '../constants/barrios';
 
 interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
-const BARRIOS_DISPONIBLES: BarrioBahia[] = [
-  'Centro',
-  'Villa Mitre',
-  'Universitario',
-  'Patagonia',
-  'Palihue',
-  'Harding Green',
-  'Noroeste',
-  'Grumbein',
-  'Punta Alta'
-];
 
 export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   const { login, registro } = useAuth();
@@ -269,7 +258,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                       onChange={(e) => setRegBarrio(e.target.value as BarrioBahia)}
                       className={authModalStyles.selectField}
                     >
-                      {BARRIOS_DISPONIBLES.map(b => (
+                      {BARRIOS_BAHIA.map(b => (
                         <option key={b} value={b}>{b}</option>
                       ))}
                     </select>

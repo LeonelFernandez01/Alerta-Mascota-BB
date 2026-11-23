@@ -6,23 +6,12 @@ import type { BarrioBahia, MascotaReportada } from '../types/mascota';
 import { MascotaCard } from './MascotaCard';
 import { MascotaDetailModal } from './MascotaDetailModal';
 import { userProfileStyles } from '../stylePg/userProfileModal';
+import { BARRIOS_BAHIA } from '../constants/barrios';
 
 interface UserProfileModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
-const BARRIOS_DISPONIBLES: BarrioBahia[] = [
-  'Centro',
-  'Villa Mitre',
-  'Universitario',
-  'Patagonia',
-  'Palihue',
-  'Harding Green',
-  'Noroeste',
-  'Grumbein',
-  'Punta Alta'
-];
 
 export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onClose }) => {
   const { user, logout, updateUser } = useAuth();
@@ -216,7 +205,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
                       onChange={(e) => setEditBarrio(e.target.value as BarrioBahia)}
                       className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-2.5 px-3.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
                     >
-                      {BARRIOS_DISPONIBLES.map(b => (
+                      {BARRIOS_BAHIA.map(b => (
                         <option key={b} value={b}>{b}</option>
                       ))}
                     </select>

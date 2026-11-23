@@ -1,8 +1,9 @@
 import React from 'react';
 import { Search, X, Grid, Heart, Map, Bookmark } from 'lucide-react';
 import type { FiltrosMascotas } from '../contexts/MascotasContext';
-import type { BarrioBahia, EstadoMascota, TipoAnimal } from '../types/mascota';
+import type { EstadoMascota, TipoAnimal } from '../types/mascota';
 import { useMascotas } from '../hooks/useMascotas';
+import { BARRIOS_CON_TODOS } from '../constants/barrios';
 
 
 interface FilterBarProps {
@@ -10,19 +11,6 @@ interface FilterBarProps {
   setFiltro: <K extends keyof FiltrosMascotas>(key: K, value: FiltrosMascotas[K]) => void;
   resetearFiltros: () => void;
 }
-
-const BARRIOS_LIST: (BarrioBahia | 'todos')[] = [
-  'todos',
-  'Centro',
-  'Universitario',
-  'Villa Mitre',
-  'Patagonia',
-  'Palihue',
-  'Noroeste',
-  'Harding Green',
-  'Grumbein',
-  'Punta Alta'
-];
 
 export const FilterBar: React.FC<FilterBarProps> = ({
   filtros,
@@ -158,7 +146,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           )}
         </div>
         <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none sm:flex-wrap sm:overflow-visible -mx-4 px-4 sm:mx-0 sm:px-0 mask-edges sm:mask-none">
-          {BARRIOS_LIST.map((b) => {
+          {BARRIOS_CON_TODOS.map((b) => {
             const isSelected = filtros.barrio === b;
             return (
               <button

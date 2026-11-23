@@ -2,24 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { X, Dog, Cat, HelpCircle, FileText, MapPin, Phone, User, Image, PlusCircle, AlertTriangle, ShieldCheck } from 'lucide-react';
 import type { BarrioBahia, EstadoMascota, TipoAnimal, MascotaReportada } from '../types/mascota';
 import { useAuth } from '../hooks/useAuth';
+import { BARRIOS_BAHIA } from '../constants/barrios';
 
 interface ReportModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSave: (nueva: Omit<MascotaReportada, 'id' | 'fecha'>) => Promise<boolean>;
 }
-
-const BARRIOS_LIST: BarrioBahia[] = [
-  'Centro',
-  'Universitario',
-  'Villa Mitre',
-  'Patagonia',
-  'Palihue',
-  'Noroeste',
-  'Harding Green',
-  'Grumbein',
-  'Punta Alta'
-];
 
 export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, onSave }) => {
   const { user, isAuthenticated } = useAuth();
@@ -266,7 +255,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, onSav
                 onChange={(e) => setBarrio(e.target.value as BarrioBahia)}
                 className="w-full px-3.5 py-2.5 bg-white/40 dark:bg-slate-955/40 border border-slate-200/50 dark:border-slate-800/60 rounded-2xl text-xs focus:outline-none focus:border-indigo-500/80 dark:focus:border-indigo-400/80 focus:bg-white dark:focus:bg-slate-950/80 focus:ring-4 focus:ring-indigo-500/10 dark:focus:ring-indigo-400/5 transition-all text-slate-750 dark:text-slate-200"
               >
-                {BARRIOS_LIST.map((b) => (
+                {BARRIOS_BAHIA.map((b) => (
                   <option key={b} value={b} className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
                     {b}
                   </option>

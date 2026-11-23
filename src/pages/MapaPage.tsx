@@ -7,19 +7,7 @@ import { crearIconoMascotaMapa } from '../utils/mapMarkerHelper';
 import { MascotaDetailModal } from '../components/MascotaDetailModal';
 import type { MascotaReportada, EstadoMascota, BarrioBahia, TipoAnimal } from '../types/mascota';
 import { mapaStyles } from '../stylePg/mapaPage';
-
-const BARRIOS_MAPA: (BarrioBahia | 'todos')[] = [
-  'todos',
-  'Centro',
-  'Universitario',
-  'Villa Mitre',
-  'Patagonia',
-  'Palihue',
-  'Noroeste',
-  'Harding Green',
-  'Grumbein',
-  'Punta Alta'
-];
+import { BARRIOS_CON_TODOS } from '../constants/barrios';
 
 export const MapaPage: React.FC = () => {
   const { rawMascotas } = useMascotas();
@@ -212,7 +200,7 @@ export const MapaPage: React.FC = () => {
                 onChange={(e) => handleSelectBarrio(e.target.value as BarrioBahia | 'todos')}
                 className="pl-8 pr-4 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
               >
-                {BARRIOS_MAPA.map((b) => (
+                {BARRIOS_CON_TODOS.map((b) => (
                   <option key={b} value={b}>
                     {b === 'todos' ? 'Ir a Barrio: Todos' : `Barrio: ${b}`}
                   </option>
