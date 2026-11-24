@@ -4,6 +4,12 @@ import type { MascotaReportada } from '../types/mascota';
 import { FlyerPreviewModal } from './FlyerPreviewModal';
 import { useAuth } from '../hooks/useAuth';
 import { useMascotas } from '../hooks/useMascotas';
+import {
+  esAutorDeMascota,
+  formatearFechaDetallada,
+  generarEnlaceWhatsApp,
+  obtenerUrlAlerta,
+} from '../utils/mascotaHelpers';
 
 interface MascotaDetailModalProps {
   mascota: MascotaReportada | null;
@@ -32,18 +38,14 @@ export const MascotaDetailModal: React.FC<MascotaDetailModalProps> = ({ mascota,
     fotoUrl,
     descripcion,
     señasParticulares,
-    telefonoContacto,
     nombreContacto,
   } = mascotaActual;
 
-  const esMiPublicacion = Boolean(
-    isAuthenticated &&
-      user &&
-      (user.telefono === telefonoContacto || user.nombre.toLowerCase() === nombreContacto.toLowerCase())
-  );
+  const esMiPublicacion = isAuthenticated && esAutorDeMascota(mascotaActual, user);
+  const whatsappUrl = generarEnlaceWhatsApp(mascotaActual);
 
   const handleShare = async () => {
-    const shareUrl = `${window.location.origin}${window.location.pathname}?alerta=${encodeURIComponent(id)}`;
+    const shareUrl = obtenerUrlAlerta(id);
     const shareTitle = `Alerta Mascota BB: ${tipo.toUpperCase()} ${estado.toUpperCase()} en ${barrio}`;
     const shareText = `${shareTitle} (${zonaEspecifica}). Contacto: ${nombreContacto}.`;
 
@@ -67,34 +69,6 @@ export const MascotaDetailModal: React.FC<MascotaDetailModalProps> = ({ mascota,
     } catch {
       // Noop
     }
-  };
-
-  // Formatear fecha amigable
-  const formatearFecha = (isoString: string): string => {
-    try {
-      const fechaReporte = new Date(isoString);
-      return fechaReporte.toLocaleDateString('es-AR', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        hour: '2-digit',
-        minute: '2-digit'
-      });
-    } catch {
-      return 'Fecha no disponible';
-    }
-  };
-
-  const obtenerEnlaceWhatsApp = (): string => {
-    const numeroLimpio = telefonoContacto.replace(/[^0-9]/g, '');
-    const articulo = tipo === 'perro' ? 'un perro' : tipo === 'gato' ? 'un gato' : 'una mascota';
-    const estadoTexto = estado === 'perdido' ? 'perdido' : 'encontrado';
-    
-    const mensaje = estado === 'perdido'
-      ? `Hola ${nombreContacto}, vi tu publicación en Alerta Mascota BB sobre ${articulo} ${estadoTexto} en el barrio ${barrio} y me quería poner en contacto contigo.`
-      : `Hola ${nombreContacto}, vi tu publicación en Alerta Mascota BB sobre ${articulo} ${estadoTexto} en el barrio ${barrio} y quería consultarte si ya apareció el dueño o darte información.`;
-
-    return `https://wa.me/${numeroLimpio}?text=${encodeURIComponent(mensaje)}`;
   };
 
   const obtenerIconoAnimal = () => {
@@ -187,7 +161,7 @@ export const MascotaDetailModal: React.FC<MascotaDetailModalProps> = ({ mascota,
             </span>
             <div className="flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5" />
-              <span className="capitalize">{formatearFecha(fecha)}</span>
+              <span className="capitalize">{formatearFechaDetallada(fecha)}</span>
             </div>
           </div>
 
@@ -330,7 +304,7 @@ export const MascotaDetailModal: React.FC<MascotaDetailModalProps> = ({ mascota,
           </div>
 
           <a
-            href={obtenerEnlaceWhatsApp()}
+            href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex-1 flex items-center justify-center gap-2.5 w-full bg-emerald-600 dark:bg-emerald-500 hover:bg-emerald-700 dark:hover:bg-emerald-600 text-white font-bold py-3.5 px-5 rounded-2xl text-xs transition-colors shadow-md shadow-emerald-600/10 dark:shadow-none active:scale-[0.99] cursor-pointer"

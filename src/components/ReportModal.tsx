@@ -3,6 +3,7 @@ import { X, Dog, Cat, HelpCircle, FileText, MapPin, Phone, User, Image, PlusCirc
 import type { BarrioBahia, EstadoMascota, TipoAnimal, MascotaReportada } from '../types/mascota';
 import { useAuth } from '../hooks/useAuth';
 import { BARRIOS_BAHIA } from '../constants/barrios';
+import { normalizarTelefonoAR } from '../utils/mascotaHelpers';
 
 interface ReportModalProps {
   isOpen: boolean;
@@ -114,17 +115,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, onSav
     // Si hay archivo cargado en base64 lo priorizamos, si no usamos la URL o una predefinida
     const finalFotoUrl = fotoBase64 || (fotoUrl.trim() !== '' ? fotoUrl.trim() : obtenerFotoPredefinida(tipo));
 
-    // Limpiar el teléfono para que solo tenga dígitos y código internacional
-    let telLimpio = telefonoContacto.replace(/[^0-9]/g, '');
-    if (!telLimpio.startsWith('54')) {
-      if (telLimpio.startsWith('9')) {
-        telLimpio = '54' + telLimpio;
-      } else if (telLimpio.startsWith('291') || telLimpio.startsWith('11') || telLimpio.length >= 10) {
-        telLimpio = '549' + telLimpio;
-      } else {
-        telLimpio = '549' + telLimpio;
-      }
-    }
+    const telLimpio = normalizarTelefonoAR(telefonoContacto);
 
     const payload = {
       tipo,

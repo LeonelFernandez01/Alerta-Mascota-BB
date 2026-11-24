@@ -7,6 +7,7 @@ import { MascotaCard } from './MascotaCard';
 import { MascotaDetailModal } from './MascotaDetailModal';
 import { userProfileStyles } from '../stylePg/userProfileModal';
 import { BARRIOS_BAHIA } from '../constants/barrios';
+import { esAutorDeMascota } from '../utils/mascotaHelpers';
 
 interface UserProfileModalProps {
   isOpen: boolean;
@@ -30,9 +31,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
   if (!isOpen || !user) return null;
 
   // Filtrar publicaciones de este usuario
-  const misPublicaciones = rawMascotas.filter(
-    m => m.telefonoContacto === user.telefono || m.nombreContacto.toLowerCase() === user.nombre.toLowerCase()
-  );
+  const misPublicaciones = rawMascotas.filter(m => esAutorDeMascota(m, user));
 
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();

@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { MapPin, Calendar, MessageCircle, CheckCircle, Dog, Cat, HelpCircle, Bookmark } from 'lucide-react';
 import type { MascotaReportada } from '../types/mascota';
 import { useMascotas } from '../hooks/useMascotas';
+import { formatearFechaRelativa, generarEnlaceWhatsApp } from '../utils/mascotaHelpers';
 
 interface MascotaCardProps {
   mascota: MascotaReportada;
@@ -21,11 +22,11 @@ export const MascotaCard: React.FC<MascotaCardProps> = ({ mascota, onClick, vist
     fotoUrl,
     descripcion,
     señasParticulares,
-    telefonoContacto,
     nombreContacto,
   } = mascota;
 
   const guardado = esFavorito(id);
+  const whatsappUrl = generarEnlaceWhatsApp(mascota);
 
   const cardRef = useRef<HTMLDivElement>(null);
   const glareRef = useRef<HTMLDivElement>(null);
@@ -68,44 +69,6 @@ export const MascotaCard: React.FC<MascotaCardProps> = ({ mascota, onClick, vist
     if (glare) {
       glare.style.opacity = '0';
     }
-  };
-
-  // Formatear la fecha para hacerla amigable y relativa
-  const formatearFecha = (isoString: string): string => {
-    try {
-      const fechaReporte = new Date(isoString);
-      const diffMs = Date.now() - fechaReporte.getTime();
-      const diffMins = Math.floor(diffMs / 60000);
-      const diffHours = Math.floor(diffMs / 3600000);
-      const diffDays = Math.floor(diffMs / 86400000);
-
-      if (diffMins < 1) return 'Hace un momento';
-      if (diffMins < 60) return `Hace ${diffMins} min`;
-      if (diffHours < 24) return `Hace ${diffHours} ${diffHours === 1 ? 'hora' : 'horas'}`;
-      if (diffDays === 1) return 'Ayer';
-      if (diffDays < 7) return `Hace ${diffDays} días`;
-      
-      return fechaReporte.toLocaleDateString('es-AR', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric'
-      });
-    } catch {
-      return 'Fecha no disponible';
-    }
-  };
-
-  // Generar el enlace de WhatsApp
-  const obtenerEnlaceWhatsApp = (): string => {
-    const numeroLimpio = telefonoContacto.replace(/[^0-9]/g, '');
-    const articulo = tipo === 'perro' ? 'un perro' : tipo === 'gato' ? 'un gato' : 'una mascota';
-    const estadoTexto = estado === 'perdido' ? 'perdido' : 'encontrado';
-    
-    const mensaje = estado === 'perdido'
-      ? `Hola ${nombreContacto}, vi tu publicación en Alerta Mascota BB sobre ${articulo} ${estadoTexto} en el barrio ${barrio} y me quería poner en contacto contigo.`
-      : `Hola ${nombreContacto}, vi tu publicación en Alerta Mascota BB sobre ${articulo} ${estadoTexto} en el barrio ${barrio} y quería consultarte si ya apareció el dueño o darte información.`;
-
-    return `https://wa.me/${numeroLimpio}?text=${encodeURIComponent(mensaje)}`;
   };
 
   // Ícono dinámico según el tipo de animal
@@ -168,7 +131,7 @@ export const MascotaCard: React.FC<MascotaCardProps> = ({ mascota, onClick, vist
           {/* Fecha y nombre del reportante */}
           <div className="flex items-center gap-1.5 text-[10px] text-slate-400 dark:text-slate-500 truncate leading-none md:mt-0.5">
             <Calendar className="w-3 h-3 flex-shrink-0" />
-            <span className="truncate">{formatearFecha(fecha)} <span className="sm:hidden">• Por {nombreContacto}</span></span>
+            <span className="truncate">{formatearFechaRelativa(fecha)} <span className="sm:hidden">• Por {nombreContacto}</span></span>
           </div>
         </div>
 
@@ -204,7 +167,7 @@ export const MascotaCard: React.FC<MascotaCardProps> = ({ mascota, onClick, vist
 
           {/* Botón de WhatsApp dinámico */}
           <a
-            href={obtenerEnlaceWhatsApp()}
+            href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
@@ -308,7 +271,7 @@ export const MascotaCard: React.FC<MascotaCardProps> = ({ mascota, onClick, vist
         {/* Fecha de Publicación */}
         <div className="flex items-center gap-1 text-[11px] text-slate-400 dark:text-slate-500 mb-3">
           <Calendar className="w-3 h-3" />
-          <span>{formatearFecha(fecha)}</span>
+          <span>{formatearFechaRelativa(fecha)}</span>
         </div>
 
         {/* Descripción */}
@@ -340,7 +303,7 @@ export const MascotaCard: React.FC<MascotaCardProps> = ({ mascota, onClick, vist
 
         {/* Botón de WhatsApp a ancho completo */}
         <a
-          href={obtenerEnlaceWhatsApp()}
+          href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
