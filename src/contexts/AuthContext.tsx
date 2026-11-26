@@ -1,17 +1,6 @@
-import React, { createContext, useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import type { Usuario, CredencialesLogin, DatosRegistro } from '../types/user';
-
-export interface AuthContextType {
-  user: Usuario | null;
-  isAuthenticated: boolean;
-  loading: boolean;
-  login: (credenciales: CredencialesLogin) => Promise<{ success: boolean; message?: string }>;
-  registro: (datos: DatosRegistro) => Promise<{ success: boolean; message?: string }>;
-  logout: () => void;
-  updateUser: (datos: Partial<Usuario>) => void;
-}
-
-export const AuthContext = createContext<AuthContextType | undefined>(undefined);
+import { AuthContext } from './authContextDef';
 
 const LOCAL_STORAGE_KEY = 'alerta_mascota_bb_usuario_actual';
 const USERS_DB_KEY = 'alerta_mascota_bb_usuarios_registrados';

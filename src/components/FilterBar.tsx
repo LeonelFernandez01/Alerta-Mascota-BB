@@ -1,6 +1,6 @@
 import React from 'react';
 import { Search, X, Grid, Heart, Map, Bookmark } from 'lucide-react';
-import type { FiltrosMascotas } from '../contexts/MascotasContext';
+import type { FiltrosMascotas } from '../contexts/mascotasContextDef';
 import type { EstadoMascota, TipoAnimal } from '../types/mascota';
 import { useMascotas } from '../hooks/useMascotas';
 import { BARRIOS_CON_TODOS } from '../constants/barrios';

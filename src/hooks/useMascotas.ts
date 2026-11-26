@@ -1,8 +1,6 @@
 import { useContext } from 'react';
-import { MascotasContext } from '../contexts/MascotasContext';
-import type { MascotasContextType } from '../contexts/MascotasContext';
-
-
+import { MascotasContext } from '../contexts/mascotasContextDef';
+import type { MascotasContextType } from '../contexts/mascotasContextDef';
 
 export const useMascotas = (): MascotasContextType => {
   const context = useContext(MascotasContext);
