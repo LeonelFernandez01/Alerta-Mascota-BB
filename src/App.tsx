@@ -1,11 +1,23 @@
-import { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { useState, lazy, Suspense } from 'react';
+import { CheckCircle2, Loader2 } from 'lucide-react';
 import { FeedPage } from './pages/FeedPage';
-import { MapaPage } from './pages/MapaPage';
-import { EstadisticasPage } from './pages/EstadisticasPage';
-import { RecursosPage } from './pages/RecursosPage';
-import { InfoPage } from './pages/InfoPage';
 import { MascotasProvider } from './contexts/MascotasContext';
+
+const MapaPage = lazy(() => import('./pages/MapaPage').then((m) => ({ default: m.MapaPage })));
+const EstadisticasPage = lazy(() =>
+  import('./pages/EstadisticasPage').then((m) => ({ default: m.EstadisticasPage }))
+);
+const RecursosPage = lazy(() =>
+  import('./pages/RecursosPage').then((m) => ({ default: m.RecursosPage }))
+);
+const InfoPage = lazy(() => import('./pages/InfoPage').then((m) => ({ default: m.InfoPage })));
+
+const PageFallback = () => (
+  <div className="flex flex-col items-center justify-center py-24 gap-3 text-slate-400 dark:text-slate-500">
+    <Loader2 className="w-7 h-7 animate-spin text-indigo-500" />
+    <span className="text-xs font-semibold">Cargando sección...</span>
+  </div>
+);
 import { AuthProvider } from './contexts/AuthContext';
 import { useMascotas } from './hooks/useMascotas';
 import { useDarkMode } from './hooks/useDarkMode';
@@ -65,13 +77,18 @@ function MainLayout() {
         onOpenReport={() => setIsModalOpen(true)}
       />
 
-      {/* Contenido de la Página */}
+      {/* Contenido de la Página con carga diferida para vistas secundarias */}
       <div className="flex-grow w-full">
-        {activeTab === 'feed' && <FeedPage />}
-        {activeTab === 'mapa' && <MapaPage />}
-        {activeTab === 'estadisticas' && <EstadisticasPage />}
-        {activeTab === 'recursos' && <RecursosPage />}
-        {activeTab === 'info' && <InfoPage />}
+        {activeTab === 'feed' ? (
+          <FeedPage />
+        ) : (
+          <Suspense fallback={<PageFallback />}>
+            {activeTab === 'mapa' && <MapaPage />}
+            {activeTab === 'estadisticas' && <EstadisticasPage />}
+            {activeTab === 'recursos' && <RecursosPage />}
+            {activeTab === 'info' && <InfoPage />}
+          </Suspense>
+        )}
       </div>
 
       {/* Toast de Éxito */}
